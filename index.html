@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ubookair — Compare Flight &amp; Hotel Prices Across Every Site</title>
+<meta name="description" content="ubookair is a travel metasearch engine. Search once and compare live flight and hotel prices on Google Flights, Skyscanner, Kayak, Expedia, Trip.com, Qatar Airways, Emirates and more — then book on the provider's site. Strong on USA ↔ Bangladesh routes like New York JFK to Dhaka.">
+<meta name="keywords" content="flight comparison, cheap flights JFK to Dhaka, New York to Dhaka flights, hotel comparison, metasearch, ubookair">
+<link rel="canonical" href="https://ubookair.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ubookair">
+<meta property="og:title" content="ubookair — Compare Flight &amp; Hotel Prices Across Every Site">
+<meta property="og:description" content="One search, every travel site. Compare live prices on Google Flights, Skyscanner, Kayak, Qatar Airways, Emirates and more — then book direct. No markups, no invented prices.">
+<meta property="og:url" content="https://ubookair.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ubookair — Compare Flight &amp; Hotel Prices">
+<meta name="twitter:description" content="Search once, compare live flight & hotel prices across the sites you already trust, then book direct.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2540'/%3E%3Cpath d='M10 38 L54 20 L40 50 L34 40 Z' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ubookair",
+  "url": "https://ubookair.com/",
+  "description": "Travel metasearch engine comparing flight and hotel prices across providers.",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://ubookair.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="ubookair home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a2540"/><path d="M10 38 L54 20 L40 50 L34 40 Z" fill="#38bdf8"/></svg>
+      <span class="brand-name">ubookair</span>
+    </a>
+    <nav class="main-nav">
+      <a href="#search">Search</a>
+      <a href="#how">How it works</a>
+      <a href="#routes">Popular routes</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── Hero + search ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>One search. <span class="grad">Every travel site.</span> The real price.</h1>
+      <p class="hero-sub">ubookair compares flights and hotels across Google Flights, Skyscanner, Kayak, Expedia, Trip.com and the airlines themselves — then sends you to book on the provider's own site. No markups. No invented prices.</p>
+
+      <div class="search-card" id="search">
+        <div class="tabs" role="tablist" aria-label="Search type">
+          <button class="tab active" id="tab-flights" role="tab" aria-selected="true" data-tab="flights">
+            <svg viewBox="0 0 24 24" class="tab-ico" aria-hidden="true"><path d="M2.5 12.5 21 4l-6.5 16-2.3-6.8-9.7-.7Z" fill="currentColor"/></svg>
+            Flights
+          </button>
+          <button class="tab" id="tab-hotels" role="tab" aria-selected="false" data-tab="hotels">
+            <svg viewBox="0 0 24 24" class="tab-ico" aria-hidden="true"><path d="M4 21V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15h-4v-5H8v5H4Zm13 0V9h3a1 1 0 0 1 1 1v11h-4ZM7 7v2h2V7H7Zm0 4v2h2v-2H7Zm4-4v2h2V7h-2Zm0 4v2h2v-2h-2Z" fill="currentColor"/></svg>
+            Hotels
+          </button>
+        </div>
+
+        <!-- Flights form -->
+        <form id="flight-form" class="search-form" autocomplete="off">
+          <div class="trip-toggle" role="radiogroup" aria-label="Trip type">
+            <label><input type="radio" name="trip" value="roundtrip" checked><span>Round trip</span></label>
+            <label><input type="radio" name="trip" value="oneway"><span>One way</span></label>
+          </div>
+
+          <div class="form-grid flights-grid">
+            <div class="field airport-field">
+              <label for="from-input">From</label>
+              <input id="from-input" type="text" value="New York (JFK)" placeholder="City or airport" aria-autocomplete="list">
+              <input id="from-code" type="hidden" value="JFK">
+              <ul class="ac-list" id="from-list" hidden></ul>
+            </div>
+            <button type="button" class="swap-btn" id="swap-btn" aria-label="Swap origin and destination" title="Swap">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h11l-3-3 1.4-1.4L21.8 9l-5.4 5.4L15 13l3-3H7V8Zm10 8H6l3 3-1.4 1.4L2.2 15l5.4-5.4L9 11l-3 3h11v2Z" fill="currentColor"/></svg>
+            </button>
+            <div class="field airport-field">
+              <label for="to-input">To</label>
+              <input id="to-input" type="text" value="Dhaka (DAC)" placeholder="City or airport" aria-autocomplete="list">
+              <input id="to-code" type="hidden" value="DAC">
+              <ul class="ac-list" id="to-list" hidden></ul>
+            </div>
+            <div class="field">
+              <label for="depart">Departure</label>
+              <input id="depart" type="date" value="2027-02-09" required>
+            </div>
+            <div class="field" id="return-field">
+              <label for="return-date">Return</label>
+              <input id="return-date" type="date" value="2027-04-09">
+            </div>
+            <div class="field">
+              <label for="pax">Passengers</label>
+              <select id="pax">
+                <option value="1" selected>1 adult</option>
+                <option value="2">2 adults</option>
+                <option value="3">3 adults</option>
+                <option value="4">4 adults</option>
+                <option value="5">5 adults</option>
+                <option value="6">6 adults</option>
+                <option value="7">7 adults</option>
+                <option value="8">8 adults</option>
+                <option value="9">9 adults</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cabin">Cabin</label>
+              <select id="cabin">
+                <option value="economy" selected>Economy</option>
+                <option value="premium_economy">Premium Economy</option>
+                <option value="business">Business</option>
+                <option value="first">First</option>
+              </select>
+            </div>
+            <div class="field submit-field">
+              <button type="submit" class="btn-primary">Compare flights</button>
+            </div>
+          </div>
+          <p class="form-error" id="flight-error" hidden></p>
+        </form>
+
+        <!-- Hotels form -->
+        <form id="hotel-form" class="search-form" autocomplete="off" hidden>
+          <div class="form-grid hotels-grid">
+            <div class="field dest-field">
+              <label for="hotel-dest">Destination</label>
+              <input id="hotel-dest" type="text" value="Dhaka" list="city-list" placeholder="City, e.g. Dhaka">
+              <datalist id="city-list"></datalist>
+            </div>
+            <div class="field">
+              <label for="checkin">Check-in</label>
+              <input id="checkin" type="date" value="2027-02-09" required>
+            </div>
+            <div class="field">
+              <label for="checkout">Check-out</label>
+              <input id="checkout" type="date" value="2027-02-11" required>
+            </div>
+            <div class="field">
+              <label for="guests">Guests</label>
+              <select id="guests">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+                <option value="6">6 guests</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rooms">Rooms</label>
+              <select id="rooms">
+                <option value="1" selected>1 room</option>
+                <option value="2">2 rooms</option>
+                <option value="3">3 rooms</option>
+                <option value="4">4 rooms</option>
+              </select>
+            </div>
+            <div class="field submit-field">
+              <button type="submit" class="btn-primary">Compare hotels</button>
+            </div>
+          </div>
+          <p class="form-error" id="hotel-error" hidden></p>
+        </form>
+      </div>
+
+      <div class="route-chips" id="routes">
+        <span class="chips-label">Popular:</span>
+        <button class="chip" data-from="JFK" data-to="DAC">New York → Dhaka</button>
+        <button class="chip" data-from="DAC" data-to="JFK">Dhaka → New York</button>
+        <button class="chip" data-from="JFK" data-to="DXB">New York → Dubai</button>
+        <button class="chip" data-from="EWR" data-to="DAC">Newark → Dhaka</button>
+        <button class="chip" data-from="DAC" data-to="DXB">Dhaka → Dubai</button>
+        <button class="chip" data-from="JFK" data-to="LHR">New York → London</button>
+        <button class="chip" data-from="YYZ" data-to="DAC">Toronto → Dhaka</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Results ───────────────────────────────────────────────────── -->
+  <section class="results wrap" id="results" hidden>
+    <div class="results-head">
+      <h2 id="results-title">Your search</h2>
+      <p class="results-note" id="api-status"></p>
+      <p class="results-note muted">ubookair is a metasearch engine — we don't sell tickets. Prices are live on each provider's site; tap a card to see the fare for your exact trip and book there.</p>
+    </div>
+    <div id="live-results"></div>
+    <div id="provider-groups"></div>
+  </section>
+
+  <!-- ── How it works ──────────────────────────────────────────────── -->
+  <section class="how wrap" id="how">
+    <h2>How ubookair works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Search once</h3>
+        <p>Enter your route and dates a single time. We specialise in the USA ↔ Bangladesh corridor — New York to Dhaka is our home route — but we search worldwide.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Compare everywhere</h3>
+        <p>We build your exact search on Google Flights, Skyscanner, Kayak, Expedia, Trip.com and the airlines' own sites, side by side. Different sites genuinely charge different prices for the same seat.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Book on the provider's site</h3>
+        <p>Tap "See prices" and you land on that provider's results for your trip — live fare, live availability. You book and pay there, so your ticket is issued by the airline or agency itself.</p>
+      </div>
+    </div>
+    <div class="honesty">
+      <strong>Our promise:</strong> we never display a price we haven't been given by a live fare feed. Until our airline data feed is switched on, prices are checked on the provider's site — that's why each card says exactly what it carries and where you'll see the fare.
+    </div>
+  </section>
+
+  <!-- ── FAQ ───────────────────────────────────────────────────────── -->
+  <section class="faq wrap" id="faq">
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>Is ubookair a travel agency? Do I book here?</summary>
+      <p>No — ubookair is a metasearch engine, like a comparison layer over the travel sites you already know. We don't take payment or issue tickets. You always book on the provider's own website, which is also who you contact for changes and refunds.</p>
+    </details>
+    <details>
+      <summary>Why don't you show prices directly on this page?</summary>
+      <p>Because showing a price means standing behind it. Until our live fare feed (Duffel for flights, LiteAPI for hotels) is connected, we'd rather send you to the live price than show you an estimate. Each provider card opens your exact search — route, dates, passengers, cabin — so the fare you see there is the real one.</p>
+    </details>
+    <details>
+      <summary>Why can prices differ between the sites for the same flight?</summary>
+      <p>Airlines file fares through several channels, agencies add different margins and run their own sales, and some sites show prices in different currencies or without full taxes until checkout. Comparing three or four sources routinely saves real money on long-haul routes like New York–Dhaka.</p>
+    </details>
+    <details>
+      <summary>Which routes does ubookair know best?</summary>
+      <p>Our home corridor is the USA ↔ Bangladesh — New York (JFK/EWR), Toronto, Chicago and more to Dhaka (DAC), Chattogram (CGP) and Sylhet (ZYL), usually connecting via Doha, Dubai, Istanbul or Delhi. The search itself works for 160+ airports worldwide.</p>
+    </details>
+    <details>
+      <summary>Are the airline-direct links worth checking?</summary>
+      <p>Yes. Qatar Airways and Emirates don't publish pre-filled search links, so their cards open the airline's booking page with your route noted. Booking direct can mean easier changes, full frequent-flyer credit and no third-party service fees — always worth a comparison against the agencies.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <span class="brand-name light">ubookair</span>
+      <p>Compare flights &amp; hotels across every site — then book direct.<br>Built for the USA ↔ Bangladesh traveller, open to the world.</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="#search">Search flights</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#top">Back to top</a>
+    </nav>
+    <p class="legal">© <span id="year"></span> ubookair.com — ubookair is a metasearch engine, not a travel agency. All prices, availability and booking terms are provided by the linked travel sites. Provider names are trademarks of their owners; ubookair is not affiliated with them.</p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/airports.js"></script>
+<script src="js/providers.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
